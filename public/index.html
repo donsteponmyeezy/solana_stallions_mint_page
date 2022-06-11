@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
       content="Web site created using create-react-app"
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png" />
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
@@ -24,11 +24,39 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>React App</title>
+    <title>Solana Stallions | Mint</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <div id="overlay"></div>
+    <header id="header" class="container">
+      <div id="brand-logo" class="container">
+        <img id="icon" src="./stallions_icon.png" alt="">
+        <img id="logo" src="./logo.png" alt="">
+      </div>
+      <div id="navbar" class="container">
+        <ul class="container">
+          <li><a href="https://solanastallions.com/" target="_blank">Website</a></li>
+          <li><a href="https://solanastallions.com/#Roadmap" target="_blank">Roadmap</a></li>
+          <li><a href="https://solanastallions.com/#about" target="_blank">About</a></li>
+          <li><a href="https://solanastallions.com/#FAQ" target="_blank">FAQ</a></li>
+        </ul>
+      </div>
+
+    </header>
+    <div id="root">
+
+    </div>
+    <footer>
+      <div id="footer" class="container">
+        <ul class="container">
+          <img id="sphinx" src="./SSS.png" alt="powered by Secret Sphinx Society">
+          <li><a href="https://twitter.com/SolStallions" target="_blank">Twitter</a></li>
+          <li><a href="discord.gg/YKcGJJStJw" target="_blank">Discord</a></li>
+          <li><a href="#" target="_blank">Medium</a></li>
+        </ul>
+      </div>
+    </footer>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.

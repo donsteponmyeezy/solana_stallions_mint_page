@@ -1,25 +1,40 @@
-import logo from './logo.svg';
 import './App.css';
+import React, { useMemo } from 'react';
+import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react';
+import { WalletAdapterNetwork } from '@solana/wallet-adapter-base';
+import { PhantomWalletAdapter } from '@solana/wallet-adapter-phantom';
+import { SolflareWalletAdapter } from '@solana/wallet-adapter-solflare';
+import { WalletModalProvider, WalletMultiButton } from '@solana/wallet-adapter-react-ui';
+require('@solana/wallet-adapter-react-ui/styles.css');
+const endpoint = "https://api.devnet.solana.com";
+//const endpoint = "https://api.mainnet-beta.solana.com"
 
-function App() {
+export default function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Wallet/>
     </div>
   );
 }
 
-export default App;
+function Wallet() {
+  const network = WalletAdapterNetwork.Mainnet;
+  console.log(endpoint);
+  const wallets = useMemo(
+      () => [
+          new PhantomWalletAdapter(),
+          new SolflareWalletAdapter({ network }),
+      ], [network]
+  );
+  return(
+    <ConnectionProvider endpoint={endpoint}>
+        <WalletProvider wallets={wallets} autoConnect>
+            <WalletModalProvider>
+                <WalletMultiButton />
+                <button className="btn">MINT</button>
+            </WalletModalProvider>
+        </WalletProvider>
+    </ConnectionProvider>
+);
+}
+
